@@ -455,3 +455,12 @@ body{background:#f8f9ff;color:#111827}
 .footer-grid{grid-template-columns:1fr}
 .teacher-cta h2{font-size:28px}
 }
+/* Mobile fix */
+html,body{overflow-x:hidden !important}
+@media(max-width:768px){
+.hero{width:100% !important;padding:40px 16px !important}
+.hero-text{width:100% !important;max-width:100% !important}
+.badge{display:inline-block;max-width:100%;font-size:12px}
+.search-box{width:100% !important}
+.hero-stats{display:grid !important;grid-template-columns:1fr 1fr;gap:18px}
+}
