@@ -3,7 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$conn = mysqli_connect("localhost", "root", "", "edunova_db");
+$conn = mysqli_connect("sql309.byetcluster.com", "if0_43783108", "APNA_PASSWORD", "if0_43783108_edunova_db");
 
 if (!$conn) {
     die("Connection Failed: " . mysqli_connect_error());
