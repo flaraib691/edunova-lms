@@ -26,13 +26,13 @@ if (isset($_POST['add_assignment'])) {
         mysqli_stmt_bind_param($stmt, "iisssi", $course_id, $lesson_id, $title, $description, $due_date, $total_marks);
 
         if (mysqli_stmt_execute($stmt)) {
-            // Us course ke sare students ko notification
+            // Send notification to all students of this course
             $course = mysqli_fetch_assoc(mysqli_query($conn, "SELECT title FROM courses WHERE id = $course_id"));
             $lesson = mysqli_fetch_assoc(mysqli_query($conn, "SELECT title, lesson_order FROM lessons WHERE id = $lesson_id"));
             $course_name = $course ? $course['title'] : "Course";
             $lesson_name = $lesson ? "Lecture " . $lesson['lesson_order'] . ": " . $lesson['title'] : "Lecture";
 
-            $notification = mysqli_real_escape_string($conn, "New assignment assign ho gayi hai: $title ($course_name - $lesson_name). My Assignments me ja kar submit karo.");
+            $notification = mysqli_real_escape_string($conn, "A new assignment has been assigned: $title ($course_name - $lesson_name). Go to My Assignments to submit it.");
 
             $students = mysqli_query($conn, "SELECT user_id FROM enrollments WHERE course_id = $course_id");
             while ($student = mysqli_fetch_assoc($students)) {

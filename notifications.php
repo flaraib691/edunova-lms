@@ -14,7 +14,7 @@ $notifications = mysqli_query($conn, "SELECT * FROM notifications WHERE user_id 
     <h2>🔔 My Notifications</h2>
 
     <?php if (mysqli_num_rows($notifications) == 0) { ?>
-        <p>Abhi koi notification nahi hai.</p>
+        <p>You have no notifications yet.</p>
     <?php } else { while ($row = mysqli_fetch_assoc($notifications)) { ?>
         <div class="notification-box">
             <p><?php echo $row['message']; ?></p>

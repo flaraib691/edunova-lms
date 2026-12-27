@@ -2,7 +2,7 @@
 
 <?php
 if (!isset($_SESSION['user_id'])) {
-    echo "<section class='section'><h2>Please <span>Login</span></h2><p class='sub'>Assignments dekhne ke liye pehle login karo.</p><p style='text-align:center'><a href='login.php' class='details-btn'>Login</a></p></section>";
+    echo "<section class='section'><h2>Please <span>Login</span></h2><p class='sub'>Please login first to view your assignments.</p><p style='text-align:center'><a href='login.php' class='details-btn'>Login</a></p></section>";
     include 'footer.php';
     exit;
 }
@@ -13,7 +13,7 @@ $course_id = isset($_GET['course_id']) ? (int)$_GET['course_id'] : 0;
 
 <section class="page-hero">
   <h1>My <span>Assignments</span></h1>
-  <p>Tumhare enrolled courses ki assignments yahan show hongi.</p>
+  <p>Assignments from your enrolled courses will appear here.</p>
 </section>
 
 <section class="section">

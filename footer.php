@@ -6,7 +6,7 @@
         <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="EduNova Logo">
         Edu<span>Nova</span>
       </a>
-      <p>Learn Skills. Build Future. MERN Stack, AI, Full Stack aur Cyber Security ke professional courses video lessons aur certificate ke sath.</p>
+      <p>Learn Skills. Build Future. Professional courses in MERN Stack, AI, Full Stack and Cyber Security with video lessons and certificates.</p>
       <div class="socials">
         <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
         <a href="#"><i class="fa-brands fa-instagram"></i></a>

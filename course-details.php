@@ -19,7 +19,7 @@ if (!$result) {
 $row = $result ? mysqli_fetch_assoc($result) : null;
 
 if (!$row) {
-    echo "<section class='section'><h2>Course <span>Not Found</span></h2><p class='sub'>Ye course nahi mila.</p><p style='text-align:center'><a href='courses.php' class='details-btn'>Back to Courses</a></p></section>";
+    echo "<section class='section'><h2>Course <span>Not Found</span></h2><p class='sub'>This course was not found.</p><p style='text-align:center'><a href='courses.php' class='details-btn'>Back to Courses</a></p></section>";
     include 'footer.php';
     exit;
 }
@@ -49,7 +49,7 @@ $lessons = mysqli_query($conn, "SELECT * FROM lessons WHERE course_id = $id ORDE
       <a href="courses.php" class="back-btn">Back to Courses</a>
       <p><i class="fa-solid fa-infinity"></i> Lifetime access</p>
       <p><i class="fa-solid fa-certificate"></i> Certificate of completion</p>
-      <p><i class="fa-solid fa-mobile-screen"></i> Mobile aur laptop dono par access</p>
+      <p><i class="fa-solid fa-mobile-screen"></i> Access on mobile and laptop</p>
       <p><i class="fa-solid fa-code"></i> Practical projects included</p>
     </div>
   </div>
@@ -59,11 +59,11 @@ $lessons = mysqli_query($conn, "SELECT * FROM lessons WHERE course_id = $id ORDE
   <div class="details-box">
     <h2>What You Will <span>Learn</span></h2>
     <ul class="learn-list">
-      <li><i class="fa-solid fa-circle-check"></i> Basics se advanced tak complete concepts</li>
+      <li><i class="fa-solid fa-circle-check"></i> Complete concepts from basics to advanced</li>
       <li><i class="fa-solid fa-circle-check"></i> Real world practical projects</li>
-      <li><i class="fa-solid fa-circle-check"></i> Assignments aur practice tasks</li>
-      <li><i class="fa-solid fa-circle-check"></i> Interview aur job ke liye preparation</li>
-      <li><i class="fa-solid fa-circle-check"></i> Course ke end par certificate</li>
+      <li><i class="fa-solid fa-circle-check"></i> Assignments and practice tasks</li>
+      <li><i class="fa-solid fa-circle-check"></i> Preparation for interviews and jobs</li>
+      <li><i class="fa-solid fa-circle-check"></i> Certificate at the end of the course</li>
     </ul>
   </div>
 

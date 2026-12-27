@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'instructor') {
     exit;
 }
 
-// Marks aur feedback save karna
+// Save marks and feedback
 if (isset($_POST['give_marks'])) {
     $submission_id = (int)$_POST['submission_id'];
     $marks = (int)$_POST['marks'];
@@ -26,12 +26,12 @@ if (isset($_POST['give_marks'])) {
         mysqli_stmt_bind_param($stmt, "isi", $marks, $feedback, $submission_id);
         mysqli_stmt_execute($stmt);
 
-        // Student ko notification
-        $notification = mysqli_real_escape_string($conn, "Tumhari assignment check ho gayi hai: " . $submission['title'] . ". Marks: $marks/" . $submission['total_marks'] . ". Feedback: $feedback");
+        // Send notification to student
+        $notification = mysqli_real_escape_string($conn, "Your assignment has been checked: " . $submission['title'] . ". Marks: $marks/" . $submission['total_marks'] . ". Feedback: $feedback");
         $student_id = (int)$submission['user_id'];
         mysqli_query($conn, "INSERT INTO notifications (user_id, message) VALUES ($student_id, '$notification')");
 
-        echo "<script>alert('Marks and feedback saved! Student ko notification bhej di hai.'); window.location='check-assignments.php';</script>";
+        echo "<script>alert('Marks and feedback saved! Notification has been sent to the student.'); window.location='check-assignments.php';</script>";
         exit;
     }
 }
@@ -49,10 +49,10 @@ $submissions = mysqli_query($conn,
 
 <div class="dashboard-box">
     <h2>📝 Check Assignments</h2>
-    <p class="welcome">Students ki submit ki hui assignments yahan check karo.</p>
+    <p class="welcome">Check the assignments submitted by students here.</p>
 
     <?php if (mysqli_num_rows($submissions) == 0) { ?>
-        <p>Abhi kisi student ne assignment submit nahi ki.</p>
+        <p>No student has submitted an assignment yet.</p>
     <?php } ?>
 
     <?php while ($row = mysqli_fetch_assoc($submissions)) { ?>
@@ -79,10 +79,10 @@ $submissions = mysqli_query($conn,
 
                 <label><b>Marks</b></label>
                 <input type="number" name="marks" class="quiz-input" min="0" max="<?php echo $row['total_marks']; ?>"
-                       value="<?php echo $row['marks'] !== null ? $row['marks'] : ''; ?>" placeholder="Marks likho" required>
+                       value="<?php echo $row['marks'] !== null ? $row['marks'] : ''; ?>" placeholder="Enter marks" required>
 
                 <label><b>Feedback</b></label>
-                <textarea name="feedback" class="quiz-input" rows="3" placeholder="Student ke liye feedback likho..."><?php echo htmlspecialchars($row['feedback'] ?? ''); ?></textarea>
+                <textarea name="feedback" class="quiz-input" rows="3" placeholder="Write feedback for the student..."><?php echo htmlspecialchars($row['feedback'] ?? ''); ?></textarea>
 
                 <button type="submit" name="give_marks" class="details-btn">
                     <?php echo $row['marks'] !== null ? 'Update Marks' : 'Give Marks'; ?>

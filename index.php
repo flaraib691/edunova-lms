@@ -4,7 +4,7 @@
   <div class="hero-text">
     <span class="badge">🔥 Pakistan's Premium Learning Platform</span>
     <h1>Learn Skills.<br><span>Build Future.</span></h1>
-    <p>MERN Stack, Full Stack, AI, Cyber Security aur bohat kuch. Expert instructors ke sath video lessons, quizzes aur certificate ke sath seekho.</p>
+    <p>MERN Stack, Full Stack, AI, Cyber Security and much more. Learn with expert instructors through video lessons, quizzes and certificates.</p>
     <form class="search-box" action="courses.php" method="GET">
       <input type="text" name="search" placeholder="Search courses... MERN, AI, Python">
       <button type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
@@ -25,7 +25,7 @@
 
 <section class="section">
   <h2>Explore <span>Categories</span></h2>
-  <p class="sub">Apni pasand ki category chuno aur seekhna shuru karo</p>
+  <p class="sub">Choose your favourite category and start learning</p>
   <div class="category-grid">
     <?php
     $cats = mysqli_query($conn, "SELECT * FROM categories");
@@ -43,7 +43,7 @@
 
 <section class="section">
   <h2>Popular <span>Courses</span></h2>
-  <p class="sub">Sab se zyada pasand kiye jane wale courses</p>
+  <p class="sub">Our most loved and top-rated courses</p>
   <div class="course-grid">
     <?php
     $courses = mysqli_query($conn, "SELECT courses.*, categories.name AS category_name, users.name AS instructor_name FROM courses JOIN categories ON courses.category_id = categories.id JOIN users ON courses.instructor_id = users.id LIMIT 6");

@@ -19,7 +19,7 @@ $total = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS c FROM lesso
 $done = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS c FROM lesson_progress WHERE user_id = $user_id AND course_id = $course_id"))['c'];
 $progress = $total > 0 ? round(($done / $total) * 100) : 0;
 
-// Har lecture complete hone par admin ke liye activity
+// Create an activity for admin when a lecture is completed
 if ($newly_completed) {
     $lesson = mysqli_fetch_assoc(mysqli_query($conn, "SELECT title, lesson_order FROM lessons WHERE id = $lesson_id"));
     $lesson_name = $lesson ? "Lecture " . $lesson['lesson_order'] . ": " . $lesson['title'] : "Lecture";
@@ -28,13 +28,13 @@ if ($newly_completed) {
     mysqli_query($conn, "INSERT INTO activities (user_id, course_id, lesson_id, type, message)
                          VALUES ($user_id, $course_id, $lesson_id, 'lesson_completed', '$message')");
 
-    // Instructor ko notification ke student ne lecture complete kar liya, ab quiz aur assignment assign karo
+    // Notify instructor that the student has completed the lecture, now assign quiz and assignment
     $student = mysqli_fetch_assoc(mysqli_query($conn, "SELECT name FROM users WHERE id = $user_id"));
     $course = mysqli_fetch_assoc(mysqli_query($conn, "SELECT title FROM courses WHERE id = $course_id"));
     $student_name = $student ? $student['name'] : "Student";
     $course_name = $course ? $course['title'] : "Course";
 
-    $notification = mysqli_real_escape_string($conn, "$student_name ne $course_name ka $lesson_name complete kar liya hai. Ab is lecture ki quiz aur assignment assign karo.");
+    $notification = mysqli_real_escape_string($conn, "$student_name has completed $lesson_name of $course_name. Now assign the quiz and assignment for this lecture.");
 
     $instructors = mysqli_query($conn, "SELECT id FROM users WHERE role = 'instructor'");
     while ($instructor = mysqli_fetch_assoc($instructors)) {
@@ -42,7 +42,7 @@ if ($newly_completed) {
         mysqli_query($conn, "INSERT INTO notifications (user_id, message) VALUES ($instructor_id, '$notification')");
     }
 
-    // Course ke sare lectures complete ho jayen to us ki bhi activity
+    // If all lectures of the course are completed, create an activity for that too
     if ($total > 0 && $done == $total) {
         $message = mysqli_real_escape_string($conn, "Completed full course: $course_name");
 

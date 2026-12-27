@@ -40,7 +40,7 @@ if (!$result) {
 
 <section class="page-hero">
   <h1>Our <span>Courses</span></h1>
-  <p>Apni pasand ka course choose karo aur aaj se seekhna shuru karo.</p>
+  <p>Choose a course you love and start learning from today.</p>
   <form method="GET" class="search-box page-search">
     <input type="text" name="search" placeholder="Search courses... MERN, React, Python" value="<?php echo htmlspecialchars($search); ?>">
     <button type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
@@ -49,7 +49,7 @@ if (!$result) {
 
 <section class="section">
   <h2>All <span>Courses</span></h2>
-  <p class="sub">Expert instructors ke sath practical courses</p>
+  <p class="sub">Practical courses with expert instructors</p>
 
   <div class="course-grid">
     <?php if ($result && mysqli_num_rows($result) > 0) { ?>
@@ -75,7 +75,7 @@ if (!$result) {
         </div>
       <?php } ?>
     <?php } else { ?>
-      <p style="text-align:center;grid-column:1/-1;">Is category me abhi koi course nahi mila.</p>
+      <p style="text-align:center;grid-column:1/-1;">No courses found in this category yet.</p>
     <?php } ?>
   </div>
 </section>

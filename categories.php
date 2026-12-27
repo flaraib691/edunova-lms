@@ -27,12 +27,12 @@ function categoryIcon($name) {
 
 <section class="page-hero">
   <h1>Explore <span>Categories</span></h1>
-  <p>Apni interest ki category choose karo aur uske best courses dekho.</p>
+  <p>Choose a category you are interested in and explore its best courses.</p>
 </section>
 
 <section class="section">
   <h2>All <span>Categories</span></h2>
-  <p class="sub">Har category me expert instructors ke practical courses</p>
+  <p class="sub">Practical courses by expert instructors in every category</p>
 
   <div class="category-grid">
     <?php if ($result && mysqli_num_rows($result) > 0) { ?>
@@ -44,7 +44,7 @@ function categoryIcon($name) {
         </a>
       <?php } ?>
     <?php } else { ?>
-      <p style="text-align:center;grid-column:1/-1;">Abhi koi category nahi mili.</p>
+      <p style="text-align:center;grid-column:1/-1;">No categories found yet.</p>
     <?php } ?>
   </div>
 </section>
